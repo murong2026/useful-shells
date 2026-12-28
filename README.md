@@ -40,4 +40,27 @@ wget -qO- bench.sh | bash
 ```
 curl -fsSL https://raw.githubusercontent.com/usememos/memos/main/scripts/install.sh | sh -s -- --version 26.10.0
 ./memos --port 5230 --data /home/memos
+sudo useradd --system --home-dir /home/memos --no-create-home --shell /usr/sbin/nologin memos
+sudo install -d -o memos -g memos /home/memos
+sudo tee /etc/systemd/system/memos.service >/dev/null <<'EOF'
+[Unit]
+Description=Memos
+After=network.target
+
+[Service]
+Type=simple
+User=memos
+Group=memos
+WorkingDirectory=/home/memos
+ExecStart=/usr/local/bin/memos --port 6543 --data /home/memos
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now memos
+sudo systemctl status memos
 ```

@@ -36,3 +36,7 @@ bash <(curl -fsSL 'https://raw.githubusercontent.com/murong2026/useful-shells/ma
 ```
 wget -qO- bench.sh | bash
 ```
+# 5. memos
+```
+curl -fsSL https://raw.githubusercontent.com/usememos/memos/main/scripts/install.sh | sh -s -- --version 26.10.0
+```

@@ -51,6 +51,7 @@ After=network.target
 Type=simple
 User=memos
 Group=memos
+Environment=MEMOS_WEBHOOK_PRIVATE_NETWORK_ALLOWLIST=10.126.126.0/24
 WorkingDirectory=/home/memos
 ExecStart=/usr/local/bin/memos --port 6543 --data /home/memos
 Restart=on-failure

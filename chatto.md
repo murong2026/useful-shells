@@ -95,3 +95,7 @@ username = "noreply@你的域名"
 password = "该邮箱的密码"
 from = "noreply@你的域名"
 ```
+### 界面 ###
+1. 首次登录就是管理员
+2. 开启每个人可以创建room
+3. 开启邀请制
